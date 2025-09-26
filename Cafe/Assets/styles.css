@@ -1,0 +1,643 @@
+/* Student: Raheem Burgess | ID: 2205869 */
+/* Bean & Bloom Café — base styles */
+:root {
+  /* Color palette (inspired by reference) */
+  --bg: #fffdf9;
+  --text: #2a2826;
+  --muted: #6a655f;
+  --accent: #7a4b2e; /* coffee brown */
+  --accent-2: #e9d5c7; /* latte foam */
+  --surface: #ffffff;
+  --border: #e8e2da;
+
+  /* Typography */
+  --font-sans: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --fs-1: clamp(2rem, 2vw + 1.2rem, 3rem);
+  --fs-2: clamp(1.5rem, 1.2vw + 1rem, 2.2rem);
+  --fs-3: 1.125rem;
+  --fs-4: 1rem;
+
+  --radius: 14px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow: 0 10px 30px rgba(42, 40, 38, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+/* Layout container */
+.container {
+  width: min(100% - 2rem, 1100px);
+  margin-inline: auto;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover,
+a:focus {
+  text-decoration: underline;
+}
+
+/* --- Cloning stuff from webflow layout --- */
+html {
+  scroll-behavior: smooth;
+}
+
+/* This is supposed to Offset for sticky header when jumping to anchors */
+section[id] {
+  scroll-margin-top: 80px;
+}
+
+/* Slightly larger global spacing like Webflow sections */
+.section {
+  padding: clamp(3.5rem, 5vw, 6rem) 0;
+}
+
+/* Header tweaks */
+.logo {
+  font-size: 1.5rem;
+}
+.main-nav a {
+  transition: background 160ms ease, color 160ms ease;
+}
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000; /* ensure it sits above other content */
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 0;
+}
+
+/* Navbar Styling. */
+.main-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0.4rem 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: clamp(0.75rem, 2vw, 2rem);
+  background: rgba(233, 213, 199, 0.7); /* var(--accent-2) with transparency */
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+}
+.main-nav a {
+  display: inline-block;
+  padding: 0.55rem 0.95rem;
+  border-radius: 999px;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+.main-nav a:hover,
+.main-nav a:focus {
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+}
+
+/* Navbar States */
+.main-nav a.is-current,
+.main-nav a[aria-current="page"] {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  min-height: 80vh;
+  padding-top: clamp(2rem, 5vw, 6rem);
+  background-image: url("../../Reference/Kreme - Webflow HTML website template_files/687fdff84f685d4406fd2c6f_abolfazl-eslami-qHTyT-lxUBU-unsplash.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.35) 0%,
+    rgba(0, 0, 0, 0.3) 40%,
+    rgba(0, 0, 0, 0.25) 100%
+  );
+  pointer-events: none;
+}
+.hero .container,
+.hero .hero-grid {
+  position: relative;
+  z-index: 1;
+}
+.hero .container {
+  min-height: inherit;
+}
+.hero .hero-grid {
+  min-height: inherit;
+  display: grid;
+  align-content: center;
+  place-items: center;
+}
+.eyebrow {
+  display: inline-block;
+  font-size: 0.825rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 0.5rem;
+}
+.cta-row {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: white;
+  padding: 0.7rem 1.1rem;
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+}
+.btn:hover,
+.btn:focus {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+/* Transparent button */
+.btn-ghost {
+  background: transparent;
+  color: var(--accent-2);
+  border: 1px solid var(--border);
+  padding: 0.7rem 1.1rem;
+  border-radius: 999px;
+  transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;
+}
+.btn-ghost:hover,
+.btn-ghost:focus {
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: var(--shadow-sm);
+}
+
+.hero-media {
+  display: none;
+}
+
+.hero-text {
+  color: #fff;
+  max-width: 56ch;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+  text-align: center;
+  margin-left: auto;
+  margin-right: auto;
+}
+.hero-text h2 {
+  color: #fff;
+  font-size: clamp(2.25rem, 6vw, 4rem);
+}
+.hero-text p {
+  color: rgba(255, 255, 255, 0.92);
+}
+
+/* Menu */
+/* Redesigned Menu section */
+.menu .eyebrow {
+  color: var(--muted);
+}
+.menu h2 {
+  font-family: var(--font-serif);
+  font-size: var(--fs-2);
+  margin: 0.25rem 0 0.5rem;
+}
+.menu-intro {
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+
+/* Center-align Menu heading block only */
+.menu .container > .eyebrow,
+.menu .container > h2,
+.menu .container > .menu-intro {
+  text-align: center;
+}
+.menu .menu-intro {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 60ch;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 2rem);
+}
+.menu-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(1rem, 2vw, 1.5rem);
+  box-shadow: var(--shadow-sm);
+}
+.menu-card h3 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-serif);
+}
+.menu-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.menu-items li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.35rem 0;
+}
+.menu-items .item {
+  font-weight: 500;
+}
+.menu-items .price {
+  font-weight: 600;
+  color: var(--text);
+}
+/* Hide optional .dots elements; we use ::before dotted leaders instead */
+.menu-items .dots {
+  display: none;
+}
+
+/* Create dotted leaders between item and price */
+.menu-items li {
+  position: relative;
+}
+.menu-items li .item {
+  position: relative;
+  padding-right: 0.5rem;
+}
+.menu-items li .price {
+  position: relative;
+  padding-left: 0.5rem;
+}
+.menu-items li::before {
+  content: "................................................................................................";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  color: transparent;
+  pointer-events: none;
+  background: linear-gradient(currentColor, currentColor) repeat-x left center /
+    4px 1px;
+  opacity: 0.25;
+}
+.menu-items li .item,
+.menu-items li .price {
+  background: var(--surface);
+}
+.menu-items li .item {
+  z-index: 1;
+}
+.menu-items li .price {
+  z-index: 1;
+}
+
+/* Contact */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* Center-align Contact heading and intro */
+.contact-heading-wrap {
+  text-align: center;
+}
+.contact-heading-wrap h2 {
+  font-family: var(--font-serif);
+  font-size: var(--fs-2);
+  margin: 0 0 0.5rem;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 1.25rem 0;
+  color: var(--muted);
+}
+
+/* Opening Hours section */
+.hours {
+  padding: 0;
+  margin-top: clamp(2rem, 6vw, 4rem);
+  position: relative;
+  z-index: 0;
+}
+.hours .container {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+  margin: 0;
+}
+.hours-canvas {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+  min-height: 80vh;
+  border-radius: 0; /* remove rounding so it hits edges like hero */
+}
+.hours-title {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 8vw, 5rem);
+  color: #f8f3e6;
+  text-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
+}
+.hours-badges {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.badge {
+  position: absolute;
+  z-index: 2;
+  background: #cbe8b8; /* soft green */
+  color: #0f3d20;
+  border-radius: 14px;
+  padding: 0.8rem 1rem;
+  width: clamp(150px, 22vw, 230px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+}
+.badge strong {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 0.15rem;
+}
+.badge span {
+  display: block;
+  font-weight: 500;
+  opacity: 0.9;
+}
+
+/* Approximate overlay positions to mimic reference */
+.badge.monday {
+  top: 8%;
+  left: 2%;
+}
+.badge.tuesday {
+  top: 48%;
+  left: 10%;
+}
+.badge.wednesday {
+  top: 35%;
+  left: 32%;
+  transform: rotate(-3deg);
+}
+.badge.thursday {
+  top: 72%;
+  left: 46%;
+}
+.badge.friday {
+  top: 20%;
+  right: 20%;
+}
+.badge.saturday {
+  top: 60%;
+  right: 12%;
+}
+.badge.sunday {
+  top: 26%;
+  right: 2%;
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  .hours-canvas {
+    min-height: 60vh;
+  }
+  .badge {
+    width: clamp(140px, 40vw, 200px);
+    padding: 0.7rem 0.9rem;
+  }
+}
+@media (max-width: 600px) {
+  .hours-canvas {
+    min-height: 64vh;
+  }
+  .hours-title {
+    font-size: clamp(1.8rem, 11vw, 3rem);
+  }
+  .badge {
+    width: min(80vw, 260px);
+  }
+  .badge.monday {
+    top: 6%;
+    left: 4%;
+  }
+  .badge.tuesday {
+    top: 44%;
+    left: 6%;
+  }
+  .badge.wednesday {
+    top: 32%;
+    left: 14%;
+  }
+  .badge.thursday {
+    top: 70%;
+    left: 38%;
+  }
+  .badge.friday {
+    top: 18%;
+    right: 10%;
+  }
+  .badge.saturday {
+    top: 58%;
+    right: 6%;
+  }
+  .badge.sunday {
+    top: 22%;
+    right: 4%;
+  }
+}
+
+/* Small screens */
+@media (max-width: 800px) {
+  .hero-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Contact badges*/
+.contact-badges {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  justify-items: center;
+}
+.contact-badges li {
+  margin: 0;
+}
+.contact-badge {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  background: #cbe8b8; /* soft green */
+  color: #0f3d20;
+  border: 1px solid rgba(15, 61, 32, 0.15);
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+  text-decoration: none;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+.contact-badge:hover,
+.contact-badge:focus {
+  filter: brightness(0.98);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.12);
+}
+.contact-badge .label {
+  font-weight: 700;
+}
+.contact-badge .value {
+  font-weight: 600;
+  opacity: 0.95;
+}
+
+/* Map/location card styling to replace hours card */
+.map-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  margin-top: 0;
+}
+.map-media {
+  min-height: 180px;
+  background-image: url("../../Reference/Kreme - Webflow HTML website template_files/687fe02df3448fd03251729e_luke-porter-ud6XcK_MUGI-unsplash.webp");
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+.map-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 30%,
+    rgba(0, 0, 0, 0.25) 100%
+  );
+}
+.map-content {
+  padding: 1rem 1rem 1.1rem;
+}
+.map-content h3 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-serif);
+}
+.map-content address {
+  font-style: normal;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+}
+
+/* Right column heading above map */
+.map-heading {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-serif);
+  font-size: var(--fs-2);
+}
+@media (min-width: 800px) {
+  .contact-grid {
+    grid-template-columns: 1.2fr 0.8fr;
+    grid-template-areas:
+      "leftHeading rightHeading"
+      "leftBody rightCard";
+    column-gap: 2rem;
+    row-gap: 1rem;
+  }
+  .contact-heading-wrap {
+    grid-area: leftHeading;
+    align-self: end;
+  }
+  .contact-body {
+    grid-area: leftBody;
+  }
+  .map-heading {
+    grid-area: rightHeading;
+    align-self: end;
+  }
+  .map-card {
+    grid-area: rightCard;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: stretch;
+  }
+  .map-media {
+    min-height: auto;
+  }
+  .map-content {
+    padding: 1.25rem;
+    display: grid;
+    align-content: center;
+    gap: 0.75rem;
+  }
+}
+
+/* Ensure Hours background image renders after full-bleed overrides */
+.hours-canvas {
+  background-image: url("../../Reference/Kreme - Webflow HTML website template_files/687fe0fb18b8a9c672f37158_simon-maage-sD2puzp4cq4-unsplash.webp");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}

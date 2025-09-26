@@ -1,0 +1,309 @@
+/* Student: Raheem Burgess | ID: 2205869 */
+
+:root {
+  --bg-color: #0f172a;
+  --surface-color: #16213c;
+  --accent-color: #38bdf8;
+  --text-color: #e2e8f0;
+  --muted-text: #94a3b8;
+  --font-base: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-heading: "Poppins", "Segoe UI", sans-serif;
+  --max-width: 1040px;
+  --spacing-unit: 1.25rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-base);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+
+a {
+  color: var(--accent-color);
+  text-decoration: none;
+}
+
+a:focus {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: calc(var(--spacing-unit) * 1.5) var(--spacing-unit);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-unit);
+}
+
+.brand-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  font-size: 2rem;
+  border-radius: 50%;
+  background: linear-gradient(
+    135deg,
+    var(--accent-color),
+    rgba(56, 189, 248, 0.35)
+  );
+  color: var(--bg-color);
+}
+
+.brand-text h1 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+}
+
+.brand-text p {
+  margin: 0.2rem 0 0;
+  color: var(--muted-text);
+}
+
+.site-nav {
+  display: flex;
+}
+
+.main-nav {
+  list-style: none;
+  display: flex;
+  gap: calc(var(--spacing-unit) * 1.2);
+  margin: 0;
+  padding: 0;
+}
+
+.main-nav a {
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted-text);
+  transition: color 0.2s ease, border-color 0.2s ease;
+  border-bottom: 2px solid transparent;
+  padding-bottom: 0.25rem;
+}
+
+.main-nav a:hover,
+.main-nav a:focus {
+  color: var(--text-color);
+  border-color: var(--accent-color);
+}
+
+.section {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: calc(var(--spacing-unit) * 3) var(--spacing-unit);
+}
+
+.section-header {
+  max-width: 640px;
+}
+
+.section-header h2 {
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.section-header p {
+  color: var(--muted-text);
+  margin-top: 0;
+}
+
+.profile {
+  display: grid;
+  gap: calc(var(--spacing-unit) * 2);
+  align-items: center;
+  grid-template-columns: 1fr 1.3fr;
+}
+
+.profile-img {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 4px solid rgba(56, 189, 248, 0.4);
+  display: block;
+  margin: 0 auto;
+  object-fit: cover;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.45);
+}
+
+.profile-summary h2 {
+  font-size: 2.25rem;
+  font-family: var(--font-heading);
+  margin-top: 0;
+}
+
+.profile-summary p {
+  margin-top: 0;
+}
+
+.highlights {
+  display: grid;
+  gap: var(--spacing-unit);
+  margin-top: var(--spacing-unit);
+  padding: var(--spacing-unit);
+  background-color: var(--surface-color);
+  border-radius: 12px;
+}
+
+.hobby-list {
+  list-style: disc;
+  padding-left: calc(var(--spacing-unit) * 2.5);
+  margin: var(--spacing-unit) 0 0;
+  display: grid;
+  gap: 0.75rem;
+  color: var(--muted-text);
+}
+
+.projects {
+  background: radial-gradient(
+      circle at top right,
+      rgba(56, 189, 248, 0.15),
+      transparent 55%
+    ),
+    var(--surface-color);
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.35);
+}
+
+.project-grid {
+  display: grid;
+  gap: calc(var(--spacing-unit) * 1.5);
+  margin-top: calc(var(--spacing-unit) * 1.5);
+}
+
+.project-card {
+  background-color: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 16px;
+  padding: calc(var(--spacing-unit) * 1.5);
+  display: grid;
+  gap: var(--spacing-unit);
+}
+
+.project-card h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+}
+
+.project-card p {
+  margin: 0;
+  color: var(--muted-text);
+}
+
+.project-links {
+  display: inline-flex;
+}
+
+.project-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  color: var(--text-color);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.project-links a:hover,
+.project-links a:focus {
+  background-color: rgba(56, 189, 248, 0.15);
+  color: var(--accent-color);
+}
+
+.contact {
+  background-color: rgba(22, 33, 60, 0.65);
+  border-radius: 18px;
+  backdrop-filter: blur(4px);
+}
+
+.contact-details {
+  margin-top: var(--spacing-unit);
+  display: grid;
+  gap: var(--spacing-unit);
+}
+
+.social-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-unit);
+}
+
+.social-links a {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  border-radius: 999px;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.social-links a:hover,
+.social-links a:focus {
+  color: var(--text-color);
+  border-color: var(--accent-color);
+}
+
+.site-footer {
+  text-align: center;
+  padding: calc(var(--spacing-unit) * 2);
+  color: var(--muted-text);
+}
+
+.footer-meta {
+  margin: 0.25rem 0 0;
+}
+
+@media (max-width: 900px) {
+  .site-header {
+    flex-direction: column;
+    gap: var(--spacing-unit);
+    text-align: center;
+  }
+
+  .profile {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .highlights {
+    text-align: left;
+  }
+}
+
+@media (max-width: 640px) {
+  .main-nav {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .main-nav a {
+    border-bottom: none;
+    padding-bottom: 0;
+  }
+
+  .section {
+    padding: calc(var(--spacing-unit) * 2) var(--spacing-unit);
+  }
+
+  .profile-img {
+    width: 180px;
+    height: 180px;
+  }
+}
